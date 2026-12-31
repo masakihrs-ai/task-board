@@ -35,6 +35,13 @@
 
 - 返答は必ず日本語で行う。
 
+## 公開
+
+- 公開先: https://masakihrs-ai.github.io/task-board/ (GitHub Pages)
+- `main` にプッシュすると、`.github/workflows/deploy.yml` がビルドして自動で公開する。
+- GitHubの Settings → Pages で、Source を「GitHub Actions」にしておく必要がある。
+- `/task-board/` の下で公開されるため、`vite.config.js` の `base: './'` を消さない。
+
 ## Git
 
 - 機能の追加や修正が終わり、動作を確認できたら、きりのよいところでコミットする。
