@@ -1,17 +1,46 @@
-import { useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+
+const STORAGE_KEY = 'task-board.tasks'
+
+function isTask(value) {
+  return (
+    Number.isInteger(value?.id) &&
+    typeof value.title === 'string' &&
+    typeof value.done === 'boolean'
+  )
+}
+
+function loadTasks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Array.isArray(saved) ? saved.filter(isTask) : []
+  } catch {
+    // 保存データが壊れている、または保存領域を使えない場合は空で始める
+    return []
+  }
+}
 
 export default function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(loadTasks)
   const [text, setText] = useState('')
-  const nextId = useRef(1)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+    } catch (error) {
+      console.error('タスクを保存できませんでした', error)
+    }
+  }, [tasks])
 
   function addTask(event) {
     event.preventDefault()
     const title = text.trim()
     if (!title) return
 
-    const id = nextId.current++
-    setTasks((current) => [...current, { id, title, done: false }])
+    setTasks((current) => {
+      const id = Math.max(0, ...current.map((task) => task.id)) + 1
+      return [...current, { id, title, done: false }]
+    })
     setText('')
   }
 
