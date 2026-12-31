@@ -116,6 +116,28 @@ h1 {
   color: #6b7280;
 }
 
+.task.dragging {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 6px 16px rgb(31 41 51 / 20%);
+}
+
+.handle {
+  display: flex;
+  flex-shrink: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #7b8794;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
 .delete {
   flex-shrink: 0;
   padding: 4px 10px;
